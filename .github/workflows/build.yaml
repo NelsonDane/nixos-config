@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
         with:
@@ -43,8 +43,12 @@ jobs:
                 nix build ".#darwinConfigurations.$host.config.system.build.toplevel" --no-link
             done
       - name: Nix Linux Build
-        if: matrix.os == 'ubuntu-latest'
+        if: startsWith(matrix.os, 'ubuntu')
         run: |
+            runner_system=$(nix eval --raw --impure --expr 'builtins.currentSystem')
             for host in $(nix eval --json .#nixosConfigurations --apply builtins.attrNames | jq -r '.[]'); do
-                nix build ".#nixosConfigurations.$host.config.system.build.toplevel" --no-link
+                host_system=$(nix eval --raw ".#nixosConfigurations.$host.config.nixpkgs.hostPlatform.system")
+                if [ "$host_system" = "$runner_system" ]; then
+                    nix build ".#nixosConfigurations.$host.config.system.build.toplevel" --no-link
+                fi
             done
