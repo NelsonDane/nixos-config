@@ -42,7 +42,7 @@ _: {
         # Preferences
         settings = {
           # Security
-          "privacy.resistFingerprinting" = true;
+          "privacy.resistFingerprinting" = false; # breaks some sites
           "privacy.trackingprotection.emailtracking.enabled" = true;
           "dom.security.https_only_mode" = true;
           "media.peerconnection.ice.no_host" = true;
