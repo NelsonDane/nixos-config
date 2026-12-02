@@ -47,7 +47,7 @@ jobs:
         run: |
             runner_system=$(nix eval --raw --impure --expr 'builtins.currentSystem')
             for host in $(nix eval --json .#nixosConfigurations --apply builtins.attrNames | jq -r '.[]'); do
-                host_system=$(nix eval --raw ".#nixosConfigurations.$host.config.nixpkgs.hostPlatform.system")
+                host_system=$(nix eval --raw ".#nixosConfigurations.$host.pkgs.stdenv.hostPlatform.system")
                 if [ "$host_system" = "$runner_system" ]; then
                     nix build ".#nixosConfigurations.$host.config.system.build.toplevel" --no-link
                 fi
