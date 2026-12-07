@@ -69,6 +69,11 @@
       url = "github:nix-community/NUR";
     };
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     slop = {
       url = "github:NelsonDane/slop";
       flake = false;

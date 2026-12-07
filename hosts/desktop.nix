@@ -14,18 +14,22 @@
       config.flake.modules.nixos.desktop-niri
       config.flake.modules.nixos.desktop-theme
       config.flake.modules.nixos.desktop-sddm
-      ({ pkgs, ... }: {
+      inputs.lanzaboote.nixosModules.lanzaboote
+      ({ pkgs, lib, ... }: {
         # Set Disk ID
         disko.diskID = "nvme-Samsung_SSD_970_EVO_Plus_2TB_S6S2NS0W208794D";
 
         system.stateVersion = "24.05";
 
         # Boot
-        boot.loader.systemd-boot = {
+        boot.loader.systemd-boot.enable = lib.mkForce false;
+        boot.lanzaboote = {
           enable = true;
+          pkiBundle = "/var/lib/sbctl";
           configurationLimit = 2;
         };
         boot.loader.efi.canTouchEfiVariables = true;
+        environment.persistence."/persist".directories = [ "/var/lib/sbctl" ];
 
         # Networking
         networking.hostName = "desktop";
@@ -61,6 +65,7 @@
           pamixer
           gamescope
           mangohud
+          sbctl
         ];
 
         # Discord
