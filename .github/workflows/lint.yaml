@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Nix Lint
     permissions:
       id-token: write # Needed by magic-nix-cache-action
