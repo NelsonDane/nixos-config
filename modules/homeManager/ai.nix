@@ -5,6 +5,7 @@ _: {
       enableMcpIntegration = true;
       extraPackages = with pkgs; [
         lsof
+        nodejs
         ripgrep
         uv
       ];
@@ -23,6 +24,15 @@ _: {
     programs.mcp = {
       enable = true;
       servers = {
+        donsetch = {
+          command = "npx";
+          args = [
+            "-y"
+            "donsetch"
+            "mcp"
+            "--supervised"
+          ];
+        };
         nix = {
           command = "uvx";
           args = [ "mcp-nixos" ];
