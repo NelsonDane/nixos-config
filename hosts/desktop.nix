@@ -23,7 +23,7 @@
         # Boot
         boot.loader.systemd-boot = {
           enable = true;
-          configurationLimit = 5;
+          configurationLimit = 2;
         };
         boot.loader.efi.canTouchEfiVariables = true;
 
