@@ -25,7 +25,7 @@ _: {
       enable = true;
       servers = {
         donsetch = {
-          command = "npx";
+          command = pkgs.lib.getExe' pkgs.nodejs "npx";
           args = [
             "-y"
             "donsetch"
@@ -34,7 +34,7 @@ _: {
           ];
         };
         nix = {
-          command = "uvx";
+          command = pkgs.lib.getExe' pkgs.uv "uvx";
           args = [ "mcp-nixos" ];
         };
       };
